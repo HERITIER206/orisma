@@ -547,7 +547,6 @@ function rDash(){
     ev.slice(0,8).forEach(e=>{html+='<tr><td>'+fmtDate(e.d)+'</td><td>'+(e.t==="complication"?'<span class="badge b-bad">Complication</span>':'<span class="badge b-teal">Chirurgie</span>')+' '+esc(e.txt)+'</td></tr>';});
     html+='</tbody></table>';}
   html+='</div></div>';
-  html+=umutiCarte();
   document.getElementById("main").innerHTML=html;
 }
 // Tableau de bord des départements autres que les fentes : effectifs, indicateurs propres, lieux, familles jointes
@@ -565,16 +564,8 @@ function rDashDept(){
   if(!P.length)html+='<div class="empty">'+svg("#i-kids")+'<b>Aucun enfant</b>Les dossiers saisis apparaîtront ici.</div>';
   else{html+='<table><thead><tr><th>Lieu</th><th>Enfants</th></tr></thead><tbody>';Object.keys(lieux).sort().forEach(h=>{html+='<tr><td><span class="badge b-teal">'+esc(h)+'</span></td><td>'+lieux[h]+'</td></tr>';});html+='</tbody></table>';}
   html+='</div>';
-  html+=umutiCarte();
   document.getElementById("main").innerHTML=html;
 }
-// Umuti, plateforme de santé numérique créée par la fondatrice d'ORISMA : liens seulement.
-// Seuls le département et le motif partent dans l'adresse ; aucune donnée de l'enfant ne quitte l'application.
-const UMUTI="https://umuti.store/";
-function umutiRdv(br){const d=br||DEPT;return UMUTI+"?source=orisma"+(d?"-"+d:"")+"&motif="+encodeURIComponent("Suivi ORISMA"+(d?" – "+BRANCHES[d]:""))}
-function umutiCarte(){const a=(u,t,c)=>'<a class="btn sm '+c+'" href="'+u+'" target="_blank" rel="noopener">'+t+'</a>';
-  return '<div class="card"><h3>'+svg("#i-phone")+'Umuti · santé numérique</h3><p style="color:var(--mut);font-size:14px;margin-bottom:12px">Téléconsultation, médicaments et analyses pour les familles, entre deux visites. Aucune donnée de l\'enfant n\'est transmise : la famille réserve elle-même.</p><div class="chips">'
-  +a(umutiRdv(),"Réserver une téléconsultation","teal")+' '+a(UMUTI+"pharmacie.html","Trouver un médicament","ghost")+' '+a(UMUTI+"laboratoire.html","Analyses","ghost")+'</div></div>';}
 function kpi(v,lab,ic,cls,hint){return '<div class="kpi"><div class="ic '+(cls||"n")+'"><svg><use href="'+ic+'"/></svg></div><div class="lab">'+lab+'</div><div class="val">'+v+'</div><div class="hint">'+(hint||"")+'</div></div>';}
 function svg(id){return '<svg style="width:15px;height:15px;vertical-align:-2px"><use href="'+id+'"/></svg>';}
 /* ============ PAGE: PATIENTS ============ */
@@ -614,7 +605,6 @@ function openPatient(id){
   h+='<div class="frow"><div><label>Province</label><input value="'+esc(p.province)+'" disabled></div><div><label>Lieu de suivi</label><input value="'+esc(p.hopital||DB.settings.hopital||"Non renseigné")+'" disabled></div></div>';
   h+='<div class="frow"><div><label>Département</label><input value="'+esc(BRANCHES[p.branche]||p.branche)+'" disabled></div><div><label>Synthèse</label><div style="padding:8px 0">'+detailBranche(p)+'</div></div></div>';
   h+='<fieldset disabled style="border:0;padding:0;margin:0">'+brChampsHtml(p.branche,p)+'</fieldset>';
-  h+='<p style="margin:10px 0 4px"><a class="btn sm ghost" href="'+umutiRdv(p.branche)+'" target="_blank" rel="noopener">'+svg("#i-phone")+'Téléconsultation Umuti pour la famille</a></p>';
   if(p.branche==="kangourou"){const pz=p.pesees||[];h+='<div class="sec-title">Pesées après la sortie ('+pz.length+') · objectif 2 500 g</div>';
     if(pz.length){h+='<table><thead><tr><th>Date</th><th>Poids</th></tr></thead><tbody>';pz.forEach(x=>{h+='<tr><td>'+fmtDate(x.date)+'</td><td>'+esc(x.g)+' g'+(x.g>=2500?' <span class="badge b-ok">≥ 2 500 g</span>':'')+'</td></tr>';});h+='</tbody></table>';}
     h+='<div class="frow" style="margin-top:10px"><div><label for="pz_date">Date de la pesée</label><input type="date" id="pz_date" value="'+new Date().toISOString().slice(0,10)+'"></div><div><label for="pz_g">Poids (g)</label><input type="number" id="pz_g" min="300" step="1" inputmode="numeric"></div></div>'

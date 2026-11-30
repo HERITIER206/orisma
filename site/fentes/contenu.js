@@ -88,7 +88,7 @@ const INDEX=[
  {t:"The founding study (thesis of Dr Bénigne Irakoze)",d:"300 procedures, 282 children, 2017-2026, kappa 0.04, 42.1% expanded access",u:"recherche.html",p:"Research"},
  {t:"Eligibility calculator in the application",d:"real-time z-scores, WFA vs WFH verdict, clinical recommendation",u:"app.html",p:"Application"},
  {t:"ORISMA national center, Bujumbura",d:"Coordination of the Cleft department, training, application; a site in every province",u:"index.html#hopitaux",p:"Network"},
-{t:"ORISMA's departments",d:"Cleft, malnutrition, prematurity (kangaroo care), sickle cell disease, paediatric ophthalmology: each has its own website",u:"https://orisma.online/#departements",p:"ORISMA"},
+{t:"ORISMA's departments",d:"Burundian child health NGO, organised in departments",u:"https://orisma.online/#departements",p:"ORISMA"},
 {t:"Family contribution",d:"Modest contribution, exemption after a social assessment: no child turned away for lack of means",u:"index.html#contact",p:"Network"},
  {t:"Provincial sites (planned)",d:"Gitega (year 1), Butanyerera in Ngozi (year 2), Burunga in Makamba (year 3), Buhumuza in Cankuzo (year 4)",u:"index.html#hopitaux",p:"Network"},
  {t:"The child's pathway in 4 steps",d:"Assessment, nutritional preparation, surgery, follow-up at 1-3 months",u:"index.html#parcours",p:"Network"},

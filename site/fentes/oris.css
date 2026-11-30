@@ -907,7 +907,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:.005em;text-tra
 /* Fondatrice : photo pleine (plus de portrait détouré sur soleil or) */
 .photoPleine .fhFrame::before{display:none}
 .photoPleine .fhFrame img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-/* Section « Un département d'ORISMA » : lien portail + Umuti */
+/* Section « Un département d'ORISMA » : lien vers le portail */
 .ctaDepts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 /* Bouton retour (toutes les pages) : or sur fond bleu nuit comme sur fond clair */
 .retour{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px 0 10px;border-radius:999px;background:var(--sun);color:var(--navy);

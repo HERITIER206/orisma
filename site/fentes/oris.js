@@ -55,4 +55,4 @@
   els.forEach(function (e) { io.observe(e); });
 })();
 // Bouton retour : page précédente si elle est sur un site ORISMA, sinon page parente (lien)
-document.querySelectorAll('[data-retour]').forEach(a=>a.addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&/(^|[.])orisma[.]pages[.]dev$/.test(r.hostname)&&r.href!==location.href&&history.length>1){e.preventDefault();history.back()}}catch(_){}}));
+document.querySelectorAll('[data-retour]').forEach(a=>a.addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&/(^|[.])orisma[.]online$/.test(r.hostname)&&r.href!==location.href&&history.length>1){e.preventDefault();history.back()}}catch(_){}}));

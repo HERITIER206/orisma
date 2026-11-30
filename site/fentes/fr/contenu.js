@@ -88,7 +88,7 @@ const INDEX=[
  {t:"L'étude fondatrice (thèse Dr Bénigne Irakoze)",d:"300 interventions, 282 enfants, 2017-2026, kappa 0,04, 42,1 % d'accès élargi",u:"recherche.html",p:"Recherche"},
  {t:"Calculateur d'éligibilité dans l'application",d:"z-scores en temps réel, verdict P/A vs P/T, recommandation clinique",u:"app.html",p:"Application"},
  {t:"Centre national ORISMA, Bujumbura",d:"Coordination du département Fentes, formation, application ; une antenne par province",u:"index.html#hopitaux",p:"Réseau"},
-{t:"Les départements d'ORISMA",d:"Fentes, malnutrition, prématurité (kangourou), drépanocytose, ophtalmologie pédiatrique : chacun son site",u:"https://orisma.online/#departements",p:"ORISMA"},
+{t:"Les départements d'ORISMA",d:"ONG burundaise de santé de l'enfant, organisée en départements",u:"https://orisma.online/#departements",p:"ORISMA"},
 {t:"Participation des familles",d:"Participation modeste, exonération après enquête sociale : aucun enfant refusé faute de moyens",u:"index.html#contact",p:"Réseau"},
  {t:"Antennes provinciales (en projet)",d:"Gitega (an 1), Butanyerera à Ngozi (an 2), Burunga à Makamba (an 3), Buhumuza à Cankuzo (an 4)",u:"index.html#hopitaux",p:"Réseau"},
  {t:"Le parcours de l'enfant en 4 étapes",d:"Évaluation, préparation nutritionnelle, chirurgie, suivi 1-3 mois",u:"index.html#parcours",p:"Réseau"},

@@ -108,6 +108,8 @@ p{text-wrap:pretty}
 
 /* Mosaïque de tuiles carrées (MLK) */
 .mosaique{display:grid;grid-template-columns:repeat(3,1fr)}
+/* deux tuiles seulement (départements masqués) : centrées, sans colonne vide */
+.mosaique:has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr;max-width:768px;margin-inline:auto}
 .tuile{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;
        text-decoration:none;color:var(--navy);overflow:hidden;isolation:isolate}
 .tuile svg{width:clamp(56px,7vw,104px);height:auto;flex-shrink:0;transition:transform .5s var(--ease)}
@@ -166,19 +168,6 @@ p{text-wrap:pretty}
 .histoire blockquote{font:600 clamp(24px,2.6vw,34px)/1.2 var(--titre);color:var(--sun-ink);margin:18px 0 34px;max-width:28ch}
 .histoire .ligne{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
 @media(max-width:860px){.histoire .wrap{grid-template-columns:minmax(0,1fr)}.histoire figure{position:static;max-width:360px}.histoire .galerie{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.histoire .galerie .large img{flex:none;height:auto;aspect-ratio:4/3}.histoire .galerie figure{max-width:none}.histoire .ligne{grid-template-columns:minmax(0,1fr)}}
-
-/* Umuti : plateforme de santé numérique créée par la fondatrice (couleurs d'Umuti) */
-.umuti{background:#0f5a47;color:#e3f1ea;padding:var(--sec) 0}
-.umuti .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,80px);align-items:center}
-.umuti h2{color:#fff;font-size:clamp(40px,5.6vw,76px);margin:18px 0 20px}
-.umuti p{max-width:56ch}
-.um-marque{display:flex;align-items:center;gap:12px;font:700 26px/1 var(--titre);text-transform:uppercase;letter-spacing:.06em;color:#fff}
-.um-marque img{height:56px;width:auto}
-.um-btn{background:#fff;color:#0b3029}.um-btn:hover{background:#e2f1ea}
-.um-liste{list-style:none;border-top:1px solid rgba(255,255,255,.28)}
-.um-liste li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.28)}
-.um-liste b{display:block;font:600 22px/1.1 var(--titre);text-transform:uppercase;letter-spacing:.02em;color:#fff;margin-bottom:4px}
-@media(max-width:860px){.umuti .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* Bandeau contact bleu nuit */
 .bandeau{background:var(--navy);color:var(--sur-nuit);padding:var(--sec) 0}

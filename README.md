@@ -1,35 +1,62 @@
-# ORISMA — copie locale du site
+# ORISMA — copie du site déployé
 
-Copie des fichiers déployés sur le VPS Hostinger qui héberge le site (remplacer `VPS`
-par l'adresse du serveur dans les commandes ci-dessous),
-rapatriée le 30 novembre 2026 par `rsync` depuis le serveur.
+Miroir des fichiers déployés sur le VPS Hostinger qui héberge https://orisma.online, et
+scripts pour publier dessus. Tout est statique (HTML, CSS, JS, images) : aucun build.
 
 ## Contenu
 
-- `site/` — miroir de `/var/www/orisma.online/` sur le VPS. Un dossier par cible :
+- `site/` — miroir de `/var/www/orisma.online/` sur le VPS, un dossier par cible :
   - `portail/` → https://orisma.online
-  - `fentes/` → https://fentes.orisma.online (FR dans `fr/`, EN à la racine)
+  - `fentes/` → https://fentes.orisma.online (anglais à la racine, français dans `fr/`)
   - `malnutrition/`, `kangourou/`, `drepanocytose/`, `ophtalmo/` → sous-domaines du même nom
-- `docker/` — miroir de `/docker/orisma-site/` : `docker-compose.yml` (nginx:alpine derrière Traefik,
-  un routeur Let's Encrypt par nom d'hôte) et `nginx/` (config des vhosts).
+- `docker/` — miroir de `/docker/orisma-site/` : `docker-compose.yml` (nginx:alpine derrière
+  Traefik, un routeur Let's Encrypt par nom d'hôte) et `nginx/` (vhosts).
+- `outils/deployer.sh` — publication vers le VPS, ou récupération depuis le VPS.
 
-Tout est statique (HTML, CSS, JS, images). Aucun build n'est nécessaire.
+Le conteneur sert les fichiers en lecture seule depuis le volume : une mise à jour de `site/`
+est visible immédiatement. Seule une modification de `docker/` demande un rechargement de nginx.
 
-## Déployer une modification
+## Départements masqués (30 novembre 2026)
 
-Le projet source d'origine (avec `outils/deployer.sh`) n'était pas sur ce Mac ; cette copie
-sert désormais de source. Pour publier :
+Dans `docker/nginx/orisma.online.conf`, les sous-domaines malnutrition, kangourou,
+drépanocytose et ophtalmo renvoient provisoirement (302) vers le portail, et `/app` du portail
+renvoie vers l'application Fentes. Les fichiers de ces départements restent dans `site/` et sur
+le serveur ; pour les réafficher, suivre le commentaire dans le fichier de config.
+
+## Configuration
 
 ```bash
-rsync -az --delete site/ root@VPS:/var/www/orisma.online/
+cp .env.exemple .env
 ```
 
-Pour une modification de la config nginx ou du compose :
+Puis renseigner `ORISMA_VPS` (adresse SSH du serveur, ex. `root@203.0.113.10`) dans `.env`,
+qui est ignoré par git. La clé SSH doit déjà être acceptée par le serveur.
+
+## Publier
 
 ```bash
-rsync -az docker/ root@VPS:/docker/orisma-site/
-ssh root@VPS 'cd /docker/orisma-site && docker compose up -d'
+outils/deployer.sh --simuler
 ```
 
-Le conteneur sert les fichiers en lecture seule depuis le volume ; une mise à jour des fichiers
-dans `site/` est visible immédiatement, sans redémarrage.
+Montre ce qui changerait, sans rien envoyer. Puis :
+
+```bash
+outils/deployer.sh
+```
+
+Publie toutes les cibles de `site/`, remet le propriétaire `www-data`, et vérifie chaque URL.
+Variantes : `outils/deployer.sh fentes portail` (certaines cibles), `--docker` (publie aussi
+`docker/` puis recharge nginx après `nginx -t`).
+
+## Réaligner la copie locale sur le serveur
+
+Le serveur peut avoir été modifié par ailleurs (le projet source d'origine a son propre
+`outils/deployer.sh`, qui laisse des sauvegardes `*.precedent/` sur le serveur). Avant de
+travailler, et toujours avant de publier :
+
+```bash
+outils/deployer.sh --recuperer
+```
+
+Copie le serveur dans `site/` et `docker/` (sans les sauvegardes serveur), puis affiche
+`git status` pour voir ce qui a changé. Committer ce résultat garde l'historique du déployé.

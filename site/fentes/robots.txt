@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# Espace soignant : outil interne, pas d'indexation
+Disallow: /app
+Disallow: /app.html
+
+Sitemap: https://fentes.orisma.online/sitemap.xml

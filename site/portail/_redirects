@@ -1,0 +1,13 @@
+/fr https://fentes.orisma.online/fr/ 301
+/fr/* https://fentes.orisma.online/fr/:splat 301
+/comprendre https://fentes.orisma.online/comprendre 301
+/comprendre.html https://fentes.orisma.online/comprendre 301
+/recherche https://fentes.orisma.online/recherche 301
+/recherche.html https://fentes.orisma.online/recherche 301
+/soin https://fentes.orisma.online/soin 301
+/soin.html https://fentes.orisma.online/soin 301
+/confidentialite https://fentes.orisma.online/confidentialite 301
+/confidentialite.html https://fentes.orisma.online/confidentialite 301
+/contenu.js https://fentes.orisma.online/contenu.js 301
+/oris.js https://fentes.orisma.online/oris.js 301
+/calcul.js https://fentes.orisma.online/calcul.js 301

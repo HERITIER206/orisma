@@ -1,0 +1,68 @@
+# Sites ORISMA — https://orisma.online et un sous-domaine par département.
+# Nginx dédié derrière le Traefik du VPS. Fichiers : /var/www/orisma.online/<cible> (publiés par outils/deployer.sh).
+# Ce dossier est copié dans /docker/orisma-site ; appliquer : docker compose up -d
+# Un routeur par nom d'hôte : chacun a son certificat Let's Encrypt, un nom en panne ne bloque pas les autres.
+services:
+  orisma-site:
+    image: nginx:alpine
+    container_name: orisma-site
+    restart: unless-stopped
+    mem_limit: 128m
+    volumes:
+      - /var/www/orisma.online:/var/www/orisma.online:ro
+      - ./nginx:/etc/nginx/conf.d:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      # Traefik n'envoie le trafic qu'à un conteneur « sain »
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=orisma-site_default
+      - traefik.http.services.orisma-site.loadbalancer.server.port=80
+
+      - traefik.http.routers.orisma-portail.rule=Host(`orisma.online`)
+      - traefik.http.routers.orisma-portail.entrypoints=websecure
+      - traefik.http.routers.orisma-portail.tls.certresolver=letsencrypt
+      - traefik.http.routers.orisma-portail.service=orisma-site
+
+      # www : redirigé vers le domaine nu
+      - traefik.http.routers.orisma-www.rule=Host(`www.orisma.online`)
+      - traefik.http.routers.orisma-www.entrypoints=websecure
+      - traefik.http.routers.orisma-www.tls.certresolver=letsencrypt
+      - traefik.http.routers.orisma-www.service=orisma-site
+      - traefik.http.routers.orisma-www.middlewares=orisma-sans-www
+      - traefik.http.middlewares.orisma-sans-www.redirectregex.regex=^https?://www\.orisma\.online/(.*)
+      - traefik.http.middlewares.orisma-sans-www.redirectregex.replacement=https://orisma.online/$${1}
+      - traefik.http.middlewares.orisma-sans-www.redirectregex.permanent=true
+
+      - traefik.http.routers.orisma-fentes.rule=Host(`fentes.orisma.online`)
+      - traefik.http.routers.orisma-fentes.entrypoints=websecure
+      - traefik.http.routers.orisma-fentes.tls.certresolver=letsencrypt
+      - traefik.http.routers.orisma-fentes.service=orisma-site
+
+      - traefik.http.routers.orisma-malnutrition.rule=Host(`malnutrition.orisma.online`)
+      - traefik.http.routers.orisma-malnutrition.entrypoints=websecure
+      - traefik.http.routers.orisma-malnutrition.tls.certresolver=letsencrypt
+      - traefik.http.routers.orisma-malnutrition.service=orisma-site
+
+      - traefik.http.routers.orisma-kangourou.rule=Host(`kangourou.orisma.online`)
+      - traefik.http.routers.orisma-kangourou.entrypoints=websecure
+      - traefik.http.routers.orisma-kangourou.tls.certresolver=letsencrypt
+      - traefik.http.routers.orisma-kangourou.service=orisma-site
+
+      - traefik.http.routers.orisma-drepanocytose.rule=Host(`drepanocytose.orisma.online`)
+      - traefik.http.routers.orisma-drepanocytose.entrypoints=websecure
+      - traefik.http.routers.orisma-drepanocytose.tls.certresolver=letsencrypt
+      - traefik.http.routers.orisma-drepanocytose.service=orisma-site
+
+      - traefik.http.routers.orisma-ophtalmo.rule=Host(`ophtalmo.orisma.online`)
+      - traefik.http.routers.orisma-ophtalmo.entrypoints=websecure
+      - traefik.http.routers.orisma-ophtalmo.tls.certresolver=letsencrypt
+      - traefik.http.routers.orisma-ophtalmo.service=orisma-site
